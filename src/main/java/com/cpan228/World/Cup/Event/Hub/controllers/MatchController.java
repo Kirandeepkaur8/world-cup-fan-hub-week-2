@@ -1,60 +1,86 @@
 package com.cpan228.World.Cup.Event.Hub.controllers;
 
-import com.cpan228.World.Cup.Event.Hub.model.Team;
+
 import com.cpan228.World.Cup.Event.Hub.model.Match;
 import com.cpan228.World.Cup.Event.Hub.service.MatchService;
-import com.cpan228.World.Cup.Event.Hub.service.TeamService;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
+
 
 @Controller
+@RequestMapping("/matches")
 public class MatchController {
 
-    private MatchService matchService;
-    private TeamService teamService;
 
-    public MatchController(MatchService matchService , TeamService teamService){
+    private final MatchService matchService;
+
+
+    public MatchController(MatchService matchService) {
         this.matchService = matchService;
-        this.teamService = teamService;
-    }
-
-
-    @GetMapping("create-match")
-    public String displayCreateMatch(Model model){
-        model.addAttribute("match", new Match());
-        model.addAttribute("teams", teamService.getTeams());
-        return "create-match";
-    }
-
-    @PostMapping("/create-match")
-    public String createMatch(Match match){
-        if (match.getHomeTeam() != null) {
-            match.setHomeTeam(teamService.getTeamById(match.getHomeTeam().getId()));
-        }
-        if (match.getAwayTeam() != null) {
-            match.setAwayTeam(teamService.getTeamById(match.getAwayTeam().getId()));
-        }
-
-        matchService.addMatch(match);
-        return "redirect:/matches";
-
     }
 
 
 
-    @GetMapping("/matches")
-    public String displayMatches(Model model){
-        model.addAttribute("matches", this.matchService.getMatchList());
+    @GetMapping
+    public String getMatches(Model model){
+
+        model.addAttribute(
+                "matches",
+                matchService.getAllMatches()
+        );
+
         return "matches";
     }
 
 
 
 
+    @GetMapping("/create")
+    public String showCreateMatchForm(Model model){
+
+        model.addAttribute("match", new Match());
+
+        return "create-match";
+
+    }
+
+
+
+
+
+    @PostMapping("/create")
+    public String createMatch(
+            @ModelAttribute("match") Match match){
+
+
+        matchService.saveMatch(match);
+
+
+        return "redirect:/matches";
+
+    }
+
+
+
+
+
+    @GetMapping("/{id}")
+    public String getMatch(
+            @PathVariable Long id,
+            Model model){
+
+
+        model.addAttribute(
+                "match",
+                matchService.getMatchById(id)
+        );
+
+
+        return "match-details";
+
+    }
 
 
 }

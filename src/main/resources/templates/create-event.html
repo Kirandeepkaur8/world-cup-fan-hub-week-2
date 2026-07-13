@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Watch Event - World Cup Hub</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .form-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .field-error {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragment/navbar :: navbar}"></div>
+
+<div class="container mt-4 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="form-card">
+
+                <h2 class="fw-bold text-dark text-center mb-4">
+                    Create Watch Event
+                </h2>
+
+                <form
+                        th:action="@{/create-event}"
+                        th:object="${watchEvent}"
+                        method="post">
+
+                    <div class="mb-3">
+
+                        <label for="title" class="form-label fw-bold">
+                            Event Title
+                        </label>
+
+                        <input
+                                type="text"
+                                id="title"
+                                th:field="*{title}"
+                                class="form-control"
+                                th:classappend="${#fields.hasErrors('title')} ? 'is-invalid' : ''"
+                                placeholder="Enter event title">
+
+                        <div
+                                class="field-error"
+                                th:if="${#fields.hasErrors('title')}"
+                                th:errors="*{title}">
+                            Title error
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="venue" class="form-label fw-bold">
+                            Venue
+                        </label>
+
+                        <input
+                                type="text"
+                                id="venue"
+                                th:field="*{venue}"
+                                class="form-control"
+                                th:classappend="${#fields.hasErrors('venue')} ? 'is-invalid' : ''"
+                                placeholder="Enter venue">
+
+                        <div
+                                class="field-error"
+                                th:if="${#fields.hasErrors('venue')}"
+                                th:errors="*{venue}">
+                            Venue error
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="eventTime" class="form-label fw-bold">
+                            Event Date and Time
+                        </label>
+
+                        <input
+                                type="datetime-local"
+                                id="eventTime"
+                                th:field="*{eventTime}"
+                                class="form-control"
+                                th:classappend="${#fields.hasErrors('eventTime')} ? 'is-invalid' : ''">
+
+                        <div
+                                class="field-error"
+                                th:if="${#fields.hasErrors('eventTime')}"
+                                th:errors="*{eventTime}">
+                            Event time error
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="capacity" class="form-label fw-bold">
+                            Capacity
+                        </label>
+
+                        <input
+                                type="number"
+                                id="capacity"
+                                th:field="*{capacity}"
+                                class="form-control"
+                                th:classappend="${#fields.hasErrors('capacity')} ? 'is-invalid' : ''"
+                                placeholder="Enter capacity">
+
+                        <div
+                                class="field-error"
+                                th:if="${#fields.hasErrors('capacity')}"
+                                th:errors="*{capacity}">
+                            Capacity error
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label for="match" class="form-label fw-bold">
+                            Associated Match
+                        </label>
+
+                        <select
+                                id="match"
+                                th:field="*{match.id}"
+                                class="form-select"
+                                th:classappend="${#fields.hasErrors('match')} ? 'is-invalid' : ''">
+
+                            <option value="">
+                                -- Select Match --
+                            </option>
+
+                            <option
+                                    th:each="matchOption : ${matches}"
+                                    th:value="${matchOption.id}"
+                                    th:text="${matchOption.homeTeam + ' vs ' + matchOption.awayTeam}">
+                                Canada vs Brazil
+                            </option>
+
+                        </select>
+
+                        <div
+                                class="field-error"
+                                th:if="${#fields.hasErrors('match')}"
+                                th:errors="*{match}">
+                            Match error
+                        </div>
+
+                    </div>
+
+                    <button
+                            type="submit"
+                            class="btn btn-success w-100 py-2 fw-bold">
+                        Create Event
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-3">
+
+                    <a
+                            th:href="@{/events}"
+                            class="text-success text-decoration-none">
+                        View Watch Events
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

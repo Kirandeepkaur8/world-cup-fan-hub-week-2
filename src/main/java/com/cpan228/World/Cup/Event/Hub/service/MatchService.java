@@ -1,53 +1,83 @@
 package com.cpan228.World.Cup.Event.Hub.service;
 
-
 import com.cpan228.World.Cup.Event.Hub.model.Match;
-import java.time.LocalDateTime;
-import lombok.Getter;
+import com.cpan228.World.Cup.Event.Hub.repository.MatchRepository;
+
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-@Getter
 public class MatchService {
 
-    private List<Match> matchList = new ArrayList<>();
-    private long matchId = 1;
+    private final MatchRepository matchRepository;
 
-    public MatchService(TeamService teamService) {
-        // Add 3 default opening games of 2026 World Cup
-        Match match1 = new Match();
-        match1.setHomeTeam(teamService.getTeamById(1L)); // USA
-        match1.setAwayTeam(teamService.getTeamById(2L)); // Canada
-        match1.setMatchTime(LocalDateTime.of(2026, 6, 11, 18, 0));
-        addMatch(match1);
+    public MatchService(MatchRepository matchRepository) {
+        this.matchRepository = matchRepository;
 
-        Match match2 = new Match();
-        match2.setHomeTeam(teamService.getTeamById(3L)); // Mexico
-        match2.setAwayTeam(teamService.getTeamById(4L)); // Costa Rica
-        match2.setMatchTime(LocalDateTime.of(2026, 6, 12, 20, 0));
-        addMatch(match2);
-
-        Match match3 = new Match();
-        match3.setHomeTeam(teamService.getTeamById(5L)); // Panama
-        match3.setAwayTeam(teamService.getTeamById(6L)); // Jamaica
-        match3.setMatchTime(LocalDateTime.of(2026, 6, 13, 15, 0));
-        addMatch(match3);
+        createInitialMatches();
     }
 
-    public void addMatch(Match match){
+    private void createInitialMatches() {
 
-        match.setId(matchId++);
-        if(match.getStatus() == null || match.getStatus().isEmpty())
-            match.setStatus("SCHEDULED");
+        if (matchRepository.count() == 0) {
 
-        matchList.add(match);
+            matchRepository.save(
+                    new Match(
+                            null,
+                            "Canada",
+                            "Brazil",
+                            LocalDateTime.now().plusDays(5),
+                            "Scheduled",
+                            0,
+                            0
+                    )
+            );
 
+            matchRepository.save(
+                    new Match(
+                            null,
+                            "Argentina",
+                            "France",
+                            LocalDateTime.now().plusDays(10),
+                            "Scheduled",
+                            0,
+                            0
+                    )
+            );
+
+            matchRepository.save(
+                    new Match(
+                            null,
+                            "Germany",
+                            "Spain",
+                            LocalDateTime.now().plusDays(15),
+                            "Scheduled",
+                            0,
+                            0
+                    )
+            );
+        }
     }
 
+    public List<Match> getAllMatches() {
+        return matchRepository.findAll();
+    }
 
+    public Match getMatchById(Long id) {
+        return matchRepository.findById(id).orElse(null);
+    }
 
+    public void saveMatch(Match match) {
 
+        if (match.getStatus() == null || match.getStatus().isBlank()) {
+            match.setStatus("Scheduled");
+        }
+
+        match.setHomeScore(0);
+        match.setAwayScore(0);
+
+        matchRepository.save(match);
+    }
 }

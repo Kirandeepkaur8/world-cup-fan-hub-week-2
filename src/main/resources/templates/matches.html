@@ -1,70 +1,157 @@
-<!--matches.html-->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Scheduled Matches - World Cup Hub</title>
-    <!-- Bootstrap CSS -->
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom CSS Link -->
+
     <link rel="stylesheet" href="/css/styles.css">
 </head>
+
 <body>
-<!-- Navigation -->
-<div th:replace="fragment/navbar :: navbar"></div>
 
-<!-- Main Content -->
-<div class="container">
+<div th:replace="~{fragment/navbar :: navbar}"></div>
+
+
+<div class="container mt-4">
+
     <div class="row mb-4 align-items-center">
+
         <div class="col">
-            <h1 class="display-5 fw-bold text-dark">Scheduled Matches</h1>
-            <p class="lead text-muted">Keep track of the upcoming head-to-head fixtures.</p>
+
+            <h1 class="display-5 fw-bold text-dark">
+                Scheduled Matches
+            </h1>
+
+            <p class="lead text-muted">
+                Keep track of upcoming matches.
+            </p>
+
         </div>
+
+
         <div class="col-auto">
-            <a th:href="@{/create-match}" class="btn btn-success fw-bold px-4">+ Schedule Match</a>
+
+            <a th:href="@{/matches/create}" 
+               class="btn btn-success fw-bold px-4">
+
+                + Schedule Match
+
+            </a>
+
         </div>
+
     </div>
 
-    <!-- Match List Grid -->
-    <div class="row" th:unless=${#lists.isEmpty(matches)}>
-        <!-- Static Demo Match Card -->
-        <div class="col-12" th:each="match : ${matches}">
+
+
+    <div class="row" th:if="${not #lists.isEmpty(matches)}">
+
+
+        <div class="col-12 mb-3"
+             th:each="match : ${matches}">
+
+
             <div class="card match-card p-3">
-                <div class="row align-items-center text-center text-md-start">
-                    <!-- Date & Time Info -->
-                    <div class="col-md-3 mb-2 mb-md-0">
-                        <div th:text=" '📅' + ${#temporals.format(match.matchTime, 'dd/MM/yyyy HH:mm')}" class="match-time fw-bold">
-                            📅 2026-06-15 18:00
+
+
+                <div class="row align-items-center text-center">
+
+
+                    <div class="col-md-3">
+
+                        <div class="fw-bold">
+
+                            📅
+
+                            <span th:text="${#temporals.format(match.matchTime,'dd/MM/yyyy HH:mm')}">
+                            </span>
+
                         </div>
-                        <span class="badge bg-secondary mt-1 match-status">SCHEDULED</span>
+
+
+                        <span class="badge bg-secondary">
+                            <span th:text="${match.status}"></span>
+                        </span>
+
+
                     </div>
-                    <!-- Matchup Details -->
-                    <div class="col-md-6 mb-3 mb-md-0 d-flex justify-content-center justify-content-md-start align-items-center gap-3">
-                        <div class="d-flex align-items-center gap-2">
-                            <img th:src="${match.homeTeam.flagUrl}" th:alt="${match.homeTeam.name}" class="team-flag">
-                            <h5 th:text="${match.homeTeam.name}" class="mb-0 fw-bold">USA</h5>
-                        </div>
-                        <span class="text-danger fw-bold fs-5">VS</span>
-                        <div class="d-flex align-items-center gap-2">
-                            <img th:src="${match.awayTeam.flagUrl}" th:alt="${match.awayTeam.name}" class="team-flag">
-                            <h5 th:text="${match.awayTeam.name}" class="mb-0 fw-bold">Canada</h5>
-                        </div>
+
+
+
+
+                    <div class="col-md-6">
+
+
+                        <h5 class="fw-bold">
+
+                            <span th:text="${match.homeTeam}">
+                            Canada
+                            </span>
+
+
+                            <span class="text-danger mx-3">
+                                VS
+                            </span>
+
+
+                            <span th:text="${match.awayTeam}">
+                            Brazil
+                            </span>
+
+
+                        </h5>
+
+
                     </div>
-                    <!-- Scores -->
-                    <div class="col-md-3 text-md-end">
+
+
+
+
+                    <div class="col-md-3">
+
+
                         <div class="fs-5 fw-bold text-success">
-                            0 - 0
+
+                            <span th:text="${match.homeScore}">
+                                0
+                            </span>
+
+                            -
+
+                            <span th:text="${match.awayScore}">
+                                0
+                            </span>
+
+
                         </div>
-                        <a href="#" class="btn btn-sm btn-outline-success mt-2">Enter Score</a>
+
+
                     </div>
+
+
                 </div>
+
+
             </div>
+
+
         </div>
+
+
     </div>
+
+
+
 </div>
 
+
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+
 </body>
 </html>
