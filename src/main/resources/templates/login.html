@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | World Cup Fan Hub</title>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #7a0019, #240008);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            margin: 20px;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-card h1 {
+            margin-top: 0;
+            text-align: center;
+            color: #7a0019;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #7a0019;
+            box-shadow: 0 0 0 3px rgba(122, 0, 25, 0.15);
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 12px;
+            background: #7a0019;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .auth-button:hover {
+            background: #590012;
+        }
+
+        .message {
+            padding: 11px;
+            margin-bottom: 18px;
+            border-radius: 7px;
+            text-align: center;
+        }
+
+        .error-message {
+            color: #842029;
+            background: #f8d7da;
+        }
+
+        .success-message {
+            color: #0f5132;
+            background: #d1e7dd;
+        }
+
+        .auth-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .auth-link a {
+            color: #7a0019;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="auth-card">
+
+    <h1>World Cup Fan Hub</h1>
+
+    <p class="subtitle">
+        Sign in to view matches and watch events.
+    </p>
+
+    <div class="message error-message"
+         th:if="${param.error}">
+        Invalid username or password.
+    </div>
+
+    <div class="message success-message"
+         th:if="${param.logout}">
+        You have successfully logged out.
+    </div>
+
+    <div class="message success-message"
+         th:if="${param.registered}">
+        Registration successful. You can now log in.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <div class="form-group">
+            <label for="username">Username</label>
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   autocomplete="username"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   autocomplete="current-password"
+                   required>
+        </div>
+
+        <button class="auth-button" type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p class="auth-link">
+        New user?
+        <a th:href="@{/register}">Create an account</a>
+    </p>
+
+</main>
+
+</body>
+</html>
